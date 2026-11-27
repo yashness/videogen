@@ -1,0 +1,12 @@
+{
+  "name": "{{plugin_name}}",
+  "version": "{{plugin_version}}",
+  "description": "Set up {{product_name}}: checks the install, runs the installer with your key (or the free tier), then hands off to the create-video and scratch-video skills. Adds the local {{mcp_server}} MCP server once the kit is installed.",
+  "author": {
+    "name": "{{owner_name}}"
+  },
+  "homepage": "{{studio_url}}",
+  "repository": "{{repo_url}}",
+  "license": "MIT",
+  "keywords": ["video", "remotion", "motion-graphics", "explainer", "skills", "mcp"]
+}

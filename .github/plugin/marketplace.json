@@ -1,0 +1,26 @@
+{
+  "name": "ultramotion",
+  "owner": {
+    "name": "Yash Shah"
+  },
+  "metadata": {
+    "description": "Ultra Motion for coding agents: a setup skill that installs the create-video and scratch-video skills and the ultramotion MCP server with your key.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "ultramotion",
+      "source": "./plugins/ultramotion",
+      "description": "Set up Ultra Motion: checks the install, runs the installer with your key (or the free tier), then hands off to the create-video and scratch-video skills. Adds the local ultramotion MCP server once the kit is installed.",
+      "author": {
+        "name": "Yash Shah"
+      },
+      "homepage": "https://ultramotion.pages.dev",
+      "repository": "https://github.com/yashness/ultramotion",
+      "license": "MIT",
+      "keywords": ["video", "remotion", "motion-graphics", "explainer", "skills", "mcp"],
+      "category": "media",
+      "tags": ["video", "remotion"]
+    }
+  ]
+}

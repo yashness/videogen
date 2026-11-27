@@ -1,0 +1,21 @@
+{
+  "product_name": "Ultra Motion",
+  "slug": "ultramotion",
+  "cli_name": "ultramotion",
+  "studio_url": "https://ultramotion.pages.dev",
+  "bench_url": "https://ultramotion-bench.pages.dev",
+  "server_url": "https://ultramotion.matchbrain.workers.dev",
+  "repo": "yashness/ultramotion",
+  "key_env": "ULTRAMOTION_KEY",
+  "key_prefix": "um_live_",
+  "support_email": "support@send.introkeep.com",
+  "owner_name": "Yash Shah",
+  "plugin_version": "1.0.0",
+  "legacy": {
+    "product_name": "Motion Kit",
+    "slug": "motion-kit",
+    "cli_name": "motion-kit",
+    "key_env": "MOTION_KIT_KEY",
+    "key_prefix": "mk_live_"
+  }
+}

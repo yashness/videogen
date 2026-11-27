@@ -1,0 +1,22 @@
+{
+  "name": "ultramotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Ultra Motion setup skill for pi: installs the create-video and scratch-video skills with your key, or the free tier.",
+  "keywords": ["pi-package", "ultramotion", "video", "remotion", "skills"],
+  "license": "MIT",
+  "homepage": "https://github.com/yashness/ultramotion#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yashness/ultramotion.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/",
+    "verify": "scripts/verify-installs.sh"
+  },
+  "pi": {
+    "skills": ["./plugins/ultramotion/skills"]
+  }
+}

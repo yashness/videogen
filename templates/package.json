@@ -1,0 +1,22 @@
+{
+  "name": "{{slug}}",
+  "version": "{{plugin_version}}",
+  "private": true,
+  "description": "{{product_name}} setup skill for pi: installs the create-video and scratch-video skills with your key, or the free tier.",
+  "keywords": ["pi-package", "{{slug}}", "video", "remotion", "skills"],
+  "license": "MIT",
+  "homepage": "{{repo_url}}#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+{{repo_url}}.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test tests/",
+    "verify": "scripts/verify-installs.sh"
+  },
+  "pi": {
+    "skills": ["./plugins/{{plugin_name}}/skills"]
+  }
+}
