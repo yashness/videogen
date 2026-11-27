@@ -52,7 +52,7 @@ copilot plugin marketplace add yashness/ultramotion
 copilot plugin install ultramotion@ultramotion
 ```
 
-You can also install the plugin straight from the repository: `copilot plugin install yashness/ultramotion:plugins/ultramotion`. Check it with `copilot skill list` and `copilot mcp list`.
+In a session, use `/plugin marketplace add yashness/ultramotion` and then `/plugin install ultramotion@ultramotion`. Check it with `copilot skill list` and `copilot mcp list`.
 
 ### pi
 

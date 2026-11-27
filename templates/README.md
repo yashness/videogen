@@ -52,7 +52,7 @@ copilot plugin marketplace add {{repo}}
 copilot plugin install {{plugin_id}}
 ```
 
-You can also install the plugin straight from the repository: `copilot plugin install {{repo}}:plugins/{{plugin_name}}`. Check it with `copilot skill list` and `copilot mcp list`.
+In a session, use `/plugin marketplace add {{repo}}` and then `/plugin install {{plugin_id}}`. Check it with `copilot skill list` and `copilot mcp list`.
 
 ### pi
 
