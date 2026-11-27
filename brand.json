@@ -10,7 +10,7 @@
   "key_prefix": "um_live_",
   "support_email": "support@videogen.in",
   "owner_name": "Yash Shah",
-  "plugin_version": "1.0.0",
+  "plugin_version": "1.0.1",
   "legacy": {
     "product_name": "Motion Kit",
     "slug": "motion-kit",

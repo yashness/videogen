@@ -5,7 +5,7 @@
   },
   "metadata": {
     "description": "Ultra Motion for coding agents: a setup skill that installs the create-video and scratch-video skills and the ultramotion MCP server with your key.",
-    "version": "1.0.0"
+    "version": "1.0.1"
   },
   "plugins": [
     {

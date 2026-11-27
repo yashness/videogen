@@ -1,6 +1,6 @@
 {
   "name": "ultramotion",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Ultra Motion setup skill for pi: installs the create-video and scratch-video skills with your key, or the free tier.",
   "keywords": ["pi-package", "ultramotion", "video", "remotion", "skills"],
