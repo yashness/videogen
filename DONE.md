@@ -10,7 +10,7 @@ Public repository: https://github.com/yashness/ultramotion. It holds no kit sour
 | Copilot CLI | `copilot plugin marketplace add yashness/ultramotion`, then `copilot plugin install ultramotion@ultramotion` | skill `ultramotion-setup`, MCP server `ultramotion` |
 | pi | `pi install git:github.com/yashness/ultramotion` | skill `ultramotion-setup`; MCP via `pi mcp add ultramotion -- ~/.local/bin/ultramotion mcp` |
 
-The setup skill runs `ultramotion status`. If the kit is missing, it asks for the key (or uses `ULTRAMOTION_KEY`), runs the installer one-liner from https://ultramotion.matchbrain.workers.dev, explains each exit code, links to https://ultramotion.pages.dev/pricing to buy, then hands off to `create-video` and `scratch-video`.
+The setup skill runs `ultramotion status`. If the kit is missing, it asks for the key (or uses `ULTRAMOTION_KEY`), runs the installer one-liner from https://api.videogen.in, explains each exit code, links to https://videogen.in/pricing to buy, then hands off to `create-video` and `scratch-video`.
 
 ## Brand in one place
 

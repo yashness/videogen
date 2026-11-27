@@ -30,7 +30,7 @@ If only `motion-kit` exists, the kit was installed before Motion Kit became Ultr
 
 1. If `ULTRAMOTION_KEY` (or the older `MOTION_KIT_KEY`) is set in the environment, the installer uses it. Don't ask.
 2. Otherwise ask the user, with your question tool if you have one: "Do you have a key for Ultra Motion? It starts with `um_live_`. Paste it, or say free to install the free tier."
-3. If they have no key and want the premium packs or Pro, send them to https://ultramotion.pages.dev/pricing. The key arrives by email and on the checkout success screen. The free tier needs no key.
+3. If they have no key and want the premium packs or Pro, send them to https://videogen.in/pricing. The key arrives by email and on the checkout success screen. The free tier needs no key.
 
 Treat the key like a password. Never repeat it in full, and never write it to project files, commits or logs. The installer keeps it in `~/.config/ultramotion/license.json` with mode 0600.
 
@@ -39,13 +39,13 @@ Treat the key like a password. Never repeat it in full, and never write it to pr
 Pass the key in the environment, not as an argument, so it stays out of shell history. With curl and sh:
 
 ```sh
-curl -fsSL https://ultramotion.matchbrain.workers.dev/install.sh | ULTRAMOTION_KEY='<key>' sh
+curl -fsSL https://api.videogen.in/install.sh | ULTRAMOTION_KEY='<key>' sh
 ```
 
 Or with npx:
 
 ```sh
-ULTRAMOTION_KEY='<key>' npx -y https://ultramotion.matchbrain.workers.dev/cli.tgz install
+ULTRAMOTION_KEY='<key>' npx -y https://api.videogen.in/cli.tgz install
 ```
 
 For the free tier, run either command without the key.
@@ -74,5 +74,5 @@ The plugin's `ultramotion` MCP server, in Claude Code and Copilot CLI, starts in
 - Update the kit, or pick up packs the user just bought: `ultramotion update`
 - Use a new key: `ULTRAMOTION_KEY='<key>' ultramotion login`, then `ultramotion update`
 - Remove the kit: `ultramotion uninstall`. It keeps the license; add `--purge` to delete it too.
-- Buy or upgrade: https://ultramotion.pages.dev/pricing
-- Help: `ultramotion --help`, or write to support@send.introkeep.com
+- Buy or upgrade: https://videogen.in/pricing
+- Help: `ultramotion --help`, or write to support@videogen.in

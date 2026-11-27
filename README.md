@@ -7,13 +7,13 @@ It holds one plugin, `ultramotion`, with:
 - the `ultramotion-setup` skill, which checks your install, runs the installer with your key (or the free tier) and then hands off to the `create-video` and `scratch-video` skills;
 - a local `ultramotion` MCP server entry, which starts working once the kit is installed.
 
-This repository holds no kit source and no keys. The kit downloads from the Ultra Motion server, gated by your key. [Studio](https://ultramotion.pages.dev) · [Pricing](https://ultramotion.pages.dev/pricing) · [Benchmarks](https://ultramotion-bench.pages.dev)
+This repository holds no kit source and no keys. The kit downloads from the Ultra Motion server, gated by your key. [Studio](https://videogen.in) · [Pricing](https://videogen.in/pricing) · [Benchmarks](https://bench.videogen.in)
 
 Ultra Motion was called Motion Kit. Older `mk_live_` keys, `MOTION_KIT_KEY` and the `motion-kit` command still work during the transition.
 
 ## 1. Get a key
 
-The free tier needs no key. For the premium packs or Pro, buy a key on the [pricing page](https://ultramotion.pages.dev/pricing). The key starts with `um_live_` and arrives by email and on the checkout success screen. Keep it private: it works like a password.
+The free tier needs no key. For the premium packs or Pro, buy a key on the [pricing page](https://videogen.in/pricing). The key starts with `um_live_` and arrives by email and on the checkout success screen. Keep it private: it works like a password.
 
 ## 2. Install the kit
 
@@ -21,13 +21,13 @@ You need Node.js 18 or later on macOS, Linux or WSL. Both commands run the same 
 
 ```sh
 # Free tier
-curl -fsSL https://ultramotion.matchbrain.workers.dev/install.sh | sh
+curl -fsSL https://api.videogen.in/install.sh | sh
 
 # With your key, passed in the environment so it stays out of shell history
-curl -fsSL https://ultramotion.matchbrain.workers.dev/install.sh | ULTRAMOTION_KEY='um_live_…' sh
+curl -fsSL https://api.videogen.in/install.sh | ULTRAMOTION_KEY='um_live_…' sh
 
 # The same with npx
-ULTRAMOTION_KEY='um_live_…' npx -y https://ultramotion.matchbrain.workers.dev/cli.tgz install
+ULTRAMOTION_KEY='um_live_…' npx -y https://api.videogen.in/cli.tgz install
 ```
 
 Check it with `ultramotion status`. If your shell can't find `ultramotion`, add `~/.local/bin` to your `PATH`. On a new machine or server, export `ULTRAMOTION_KEY` once and run the same command.
@@ -100,11 +100,11 @@ Until the kit is installed, your agent reports the server as failed. Install the
 |---|---|---|
 | 0 | OK | |
 | 2 | Bad arguments, or not installed | See `ultramotion --help` |
-| 3 | Key refused: wrong, revoked or not entitled. Nothing was installed | Check the key, or buy one on the [pricing page](https://ultramotion.pages.dev/pricing) |
+| 3 | Key refused: wrong, revoked or not entitled. Nothing was installed | Check the key, or buy one on the [pricing page](https://videogen.in/pricing) |
 | 4 | Network error | Retry. An installed kit keeps working offline for 14 days |
 | 5 | Integrity check failed | Don't work around it. Try again later, and report it if it persists |
 
-Your license is in `~/.config/ultramotion/license.json` (mode 0600), and the kit installs under `~/.ultramotion`. Questions: support@send.introkeep.com.
+Your license is in `~/.config/ultramotion/license.json` (mode 0600), and the kit installs under `~/.ultramotion`. Questions: support@videogen.in.
 
 ## For maintainers
 
@@ -133,4 +133,4 @@ CI runs `npm run check` and `npm test` on every push.
 
 ## License
 
-The files in this repository are MIT licensed. Ultra Motion itself is commercial software, licensed with your key: see the [license terms](https://ultramotion.pages.dev/license).
+The files in this repository are MIT licensed. Ultra Motion itself is commercial software, licensed with your key: see the [license terms](https://videogen.in/license).
