@@ -23,12 +23,12 @@ The setup skill runs `videogen status`. If the kit is missing, it asks for the k
 | Check | Result |
 |---|---|
 | Plugin `videogen-motion-kit@videogen-motion-kit` 1.1.0, from this checkout in throwaway homes (`npm run verify -- --local`) | Claude Code in a clean `node:22` container: marketplace add, install, skill and MCP server load. Copilot CLI and pi on the Mac and in the container: marketplace add or package install, skill and MCP server load. |
-| Same, from GitHub by the current and the former repository name (`npm run verify`) | See the launch notes: marketplace add by `yashness/videogen` and by `yashness/ultramotion`, plugin install, skill and MCP server load in Copilot CLI and pi; Claude Code in the container; `git ls-remote` through both names returns one commit; the former web address answers 301 to the current one. |
+| Same, from GitHub by the current and the former repository name (`npm run verify`) | Copilot CLI and pi on the Mac, Claude Code (2.1.x), Copilot CLI and pi in a clean `node:22` container: marketplace add by `yashness/videogen` and, in a fresh configuration, by `yashness/ultramotion`; plugin install; skill and MCP server load. `git ls-remote` through both names returns one commit; the former web address answers 301 to the current one. |
 | An existing install under the former plugin id, then the marketplace content changes | Claude Code and Copilot CLI: `plugin marketplace update ultramotion` succeeds; the former plugin id is no longer found; `plugin install videogen-motion-kit@ultramotion` installs the new plugin from the already-registered marketplace, with skill and MCP server. Removing the former marketplace and using the documented commands also works. The README documents both. |
-| MCP launcher, launched the way a harness does, with `videogen` not yet installed and only the former command present | Falls back to ``ultramotion` and `motion-kit``; initialize plus 12 tools from the owner's installed kit. |
+| MCP launcher, launched the way a harness does, with `videogen` not yet installed and only the former command present | Falls back to ``ultramotion` and `motion-kit``; initialize plus 12 tools from the owner's installed kit. After the owner's upgrade the launcher picks `videogen` first: same 12 tools. The MCP server's own `serverInfo.name` comes from the kit release and still reads `<former slug>-discover`; it follows the kit's brand file at the next kit release. |
 | CI | `npm run check` and `npm test` on Node 22. |
 
-No real agent config was changed; every temp home was deleted. The MCP server's own `serverInfo.name` comes from the kit release (`<slug>-discover`); it follows the kit's brand file at the next kit release.
+No real agent config was changed; every temp home was deleted.
 
 ## Decisions
 
