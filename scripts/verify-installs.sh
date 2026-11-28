@@ -83,8 +83,11 @@ if command -v copilot >/dev/null; then
   expect "skill $skill loads" "$skill" "$(copilot skill list 2>&1)"
   expect "MCP server $mcp loads" "$mcp (local" "$(copilot mcp list 2>&1)"
   if [ $local = 0 ] && [ -n "$former_repo" ]; then
+    # A fresh configuration, as a user who only knows the former address would have.
+    rm -rf "$COPILOT_HOME" "$COPILOT_CACHE_HOME"; mkdir -p "$COPILOT_HOME" "$COPILOT_CACHE_HOME"
     expect "marketplace add by the former repository name" "added successfully" "$(copilot plugin marketplace add "$former_repo" 2>&1)"
     expect "plugin install after the former-name add" "installed successfully" "$(copilot plugin install "$plugin_id" 2>&1)"
+    expect "skill $skill loads after the former-name add" "$skill" "$(copilot skill list 2>&1)"
   fi
 else
   skip "copilot is not installed"
