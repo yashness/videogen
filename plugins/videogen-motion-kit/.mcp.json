@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "videogen": {
+      "type": "stdio",
+      "command": "sh",
+      "args": ["-c", "export PATH=\"$HOME/.local/bin:$PATH\"; for c in videogen ultramotion motion-kit; do command -v \"$c\" >/dev/null 2>&1 && exec \"$c\" mcp; done; echo 'Videogen Motion Kit is not installed yet: run the videogen-motion-kit-setup skill.' >&2; exit 127"]
+    }
+  }
+}

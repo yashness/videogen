@@ -4,14 +4,14 @@
     "name": "{{owner_name}}"
   },
   "metadata": {
-    "description": "{{product_name}} for coding agents: a setup skill that installs the create-video and scratch-video skills and the {{mcp_server}} MCP server with your key.",
+    "description": "{{display_name}} for coding agents: a setup skill that installs the create-video and scratch-video skills and the {{mcp_server}} MCP server with your key.",
     "version": "{{plugin_version}}"
   },
   "plugins": [
     {
       "name": "{{plugin_name}}",
       "source": "./plugins/{{plugin_name}}",
-      "description": "Set up {{product_name}}: checks the install, runs the installer with your key (or the free tier), then hands off to the create-video and scratch-video skills. Adds the local {{mcp_server}} MCP server once the kit is installed.",
+      "description": "Set up {{product_name}} ({{display_name}}): checks the install, runs the installer with your key (or the free tier), then hands off to the create-video and scratch-video skills. Adds the local {{mcp_server}} MCP server once the kit is installed.",
       "author": {
         "name": "{{owner_name}}"
       },

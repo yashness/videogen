@@ -3,7 +3,7 @@
     "{{mcp_server}}": {
       "type": "stdio",
       "command": "sh",
-      "args": ["-c", "export PATH=\"$HOME/.local/bin:$PATH\"; for c in {{cli_name}} {{legacy.cli_name}}; do command -v \"$c\" >/dev/null 2>&1 && exec \"$c\" mcp; done; echo '{{product_name}} is not installed yet: run the {{setup_skill}} skill.' >&2; exit 127"]
+      "args": ["-c", "export PATH=\"$HOME/.local/bin:$PATH\"; for c in {{cli_name}} {{alias_cli_list}}; do command -v \"$c\" >/dev/null 2>&1 && exec \"$c\" mcp; done; echo '{{display_name}} is not installed yet: run the {{setup_skill}} skill.' >&2; exit 127"]
     }
   }
 }

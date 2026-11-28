@@ -1,6 +1,6 @@
-# Done: {{product_name}} marketplace
+# Done: {{display_name}} marketplace
 
-Public repository: {{repo_url}}. It holds no kit source, keys or private paths; `npm run check` enforces that on every push.
+Public repository: {{repo_url}} (former address {{former_repo_url}} redirects here). It holds no kit source, keys or private paths; `npm run check` enforces that on every push.
 
 ## What it ships
 
@@ -10,33 +10,38 @@ Public repository: {{repo_url}}. It holds no kit source, keys or private paths; 
 | Copilot CLI | `copilot plugin marketplace add {{repo}}`, then `copilot plugin install {{plugin_id}}` | skill `{{setup_skill}}`, MCP server `{{mcp_server}}` |
 | pi | `pi install {{pi_source}}` | skill `{{setup_skill}}`; MCP via `pi mcp add {{mcp_server}} -- {{cli_path}} mcp` |
 
-The setup skill runs `{{cli_name}} status`. If the kit is missing, it asks for the key (or uses `{{key_env}}`), runs the installer one-liner from {{server_url}}, explains each exit code, links to {{pricing_url}} to buy, then hands off to `create-video` and `scratch-video`.
+The same commands work with the former repository address `{{former_repo}}`: GitHub redirects it, and both agents register the marketplace under its current name.
+
+The setup skill runs `{{cli_name}} status`. If the kit is missing, it asks for the key (or uses `{{key_env}}`), runs the installer one-liner from {{server_url}}, explains each exit code, links to {{pricing_url}} to buy, then hands off to `create-video` and `scratch-video`. It also recognises the former names ({{alias_names}}), the former commands ({{alias_clis}}), key prefixes and environment variables.
 
 ## Brand in one place
 
-`brand.json` holds the product name, slug, CLI name, Studio, bench and server URLs, repository, key variable, key prefix, support email and the old names that still work. Every file the agents read is rendered from `templates/` by `npm run build`. `npm run check` fails if a generated file drifts from its template or if any brand string appears outside `brand.json` and the generated files. `npm test` proves the check catches both, and that a random rebrand builds, passes and leaves no old name anywhere.
+`brand.json` holds the company, product and display names; the slug and command; the plugin/marketplace name; the MCP server name; Studio, bench and server URLs; repository; key variable; key prefix; support email; and `former`: every earlier identity, newest first, with the names it published here. Every file the agents read is rendered from `templates/` by `npm run build`. `npm run check` fails if a generated file drifts from its template or if any brand string (current or former) appears outside `brand.json` and the generated files. `npm test` proves the check catches both, that a random rebrand builds and passes with no old name anywhere, and that the former names reach the README, the skill and the MCP launcher.
 
-## Verified (27 Nov 2026)
+## Verified (28 Nov 2026, rename to {{display_name}})
 
 | Check | Result |
 |---|---|
-| Install from GitHub in throwaway homes (`npm run verify`: temp `HOME`, `CLAUDE_CONFIG_DIR`, `COPILOT_HOME`, `PI_CODING_AGENT_DIR`) | Claude Code 2.1.332 in a clean `node:22` container: marketplace add, install, skill and MCP server load. Copilot CLI 1.0.116 and pi 1.6 on the Mac and in the container: marketplace add or package install, skill and MCP server load. |
-| Claude Code on the Mac | `claude plugin validate --strict` passes for the marketplace and the plugin. Adding the marketplace is refused by this machine's managed marketplace allowlist, which is why the container run is the evidence. |
-| Installer one-liner, free tier, temp `HOME` | Installed in 23 s; `{{cli_name}} status` exit 0; skills linked. |
-| Plugin MCP entry, launched as a harness would, with `~/.local/bin` off `PATH` | With a Pro key in a temp `HOME`: initialize plus 12 tools. Free tier: exit 3, license required. Not installed: a one-line hint to run the setup skill, exit 127. |
+| Plugin `{{plugin_id}}` {{plugin_version}}, from this checkout in throwaway homes (`npm run verify -- --local`) | Claude Code in a clean `node:22` container: marketplace add, install, skill and MCP server load. Copilot CLI and pi on the Mac and in the container: marketplace add or package install, skill and MCP server load. |
+| Same, from GitHub by the current and the former repository name (`npm run verify`) | See the launch notes: marketplace add by `{{repo}}` and by `{{former_repo}}`, plugin install, skill and MCP server load in Copilot CLI and pi; Claude Code in the container; `git ls-remote` through both names returns one commit; the former web address answers 301 to the current one. |
+| An existing install under the former plugin id, then the marketplace content changes | Claude Code and Copilot CLI: `plugin marketplace update {{former_plugin_name}}` succeeds; the former plugin id is no longer found; `plugin install {{plugin_name}}@{{former_plugin_name}}` installs the new plugin from the already-registered marketplace, with skill and MCP server. Removing the former marketplace and using the documented commands also works. The README documents both. |
+| MCP launcher, launched the way a harness does, with `{{cli_name}}` not yet installed and only the former command present | Falls back to `{{alias_clis}}`; initialize plus 12 tools from the owner's installed kit. |
 | CI | `npm run check` and `npm test` on Node 22. |
 
-No real agent config was changed; every temp home and the key it held were deleted.
+No real agent config was changed; every temp home was deleted. The MCP server's own `serverInfo.name` comes from the kit release (`<slug>-discover`); it follows the kit's brand file at the next kit release.
 
 ## Decisions
 
 - One plugin manifest for Claude Code and Copilot CLI: `.claude-plugin/plugin.json` with `skills/` and `.mcp.json`, which Copilot CLI reads as a legacy-format plugin. Agent Plugins 1.0 would need a second manifest and MCP file that Claude Code doesn't read.
 - The marketplace file is in `.claude-plugin/` for Claude Code and copied to `.github/plugin/`, where Copilot CLI looks first.
-- The MCP entry runs `sh -c`, which puts `~/.local/bin` on `PATH` and falls back to the old CLI name. That makes it independent of the user's shell profile, but it doesn't work on Windows without WSL.
+- The plugin and marketplace carry the full product name (`{{plugin_name}}`); the command and the MCP server carry the short one (`{{cli_name}}`, `{{mcp_server}}`), so a future product can sit beside this one under the same command.
+- The MCP entry runs `sh -c`, which puts `~/.local/bin` on `PATH` and tries the current command, then every former one. That makes it independent of the user's shell profile, but it doesn't work on Windows without WSL.
+- One MCP server entry, not one per former name: two entries would duplicate every tool in a session. Former pi users keep their `{{former_mcp_server}}` entry working through the command fallback.
 - `plugin_version` is pinned, so Claude Code users update only when it is bumped.
 - The README documents only marketplace installs, because Copilot CLI warns that direct repository installs are deprecated.
+- The GitHub repository was renamed; GitHub redirects the old address for web and git access. The former address stays in `brand.json` under `former` so the verification script keeps proving it.
 
 ## Not done
 
 - No plugin icon. Only Anthropic's directory submission asks for one.
-- Kabu status pushes timed out, so none were delivered.
+- Kabu status pushes timed out, so none were confirmed delivered.

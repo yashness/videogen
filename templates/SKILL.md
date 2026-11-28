@@ -1,13 +1,13 @@
 ---
 name: {{setup_skill}}
-description: Installs, activates, checks, updates or removes {{product_name}}, the kit behind the create-video and scratch-video skills and the {{mcp_server}} MCP server. Use when the user wants to set up, buy or upgrade {{product_name}}, has a license key to enter or change, asks for create-video or scratch-video and they are missing, or the `{{cli_name}}` command fails.
+description: Installs, activates, checks, updates or removes {{display_name}}, the kit behind the create-video and scratch-video skills and the {{mcp_server}} MCP server. Use when the user wants to set up, buy or upgrade {{product_name}}{{#if has_former}} or {{alias_names}}, its former names{{/if}}, has a license key to enter or change, asks for create-video or scratch-video and they are missing, or the `{{cli_name}}` command fails.
 license: MIT
 compatibility: Needs Node.js 18 or later and internet access to install, on macOS, Linux or WSL. The MCP server also needs Bun and a key.
 ---
 
 # {{product_name}} setup
 
-{{product_name}} is installed by its own command-line tool, `{{cli_name}}`, not by this plugin. This skill checks the install, runs the installer when the kit is missing, then hands off to the video skills. Run each command with your shell tool.
+{{display_name}} is installed by its own command-line tool, `{{cli_name}}`, not by this plugin. This skill checks the install, runs the installer when the kit is missing, then hands off to the video skills. Run each command with your shell tool.
 
 ## 1. Check the install
 
@@ -23,13 +23,13 @@ PATH="$HOME/.local/bin:$PATH" {{cli_name}} status
 | Exit 2 "not installed", or `command not found` | Not installed | Step 2 |
 | Exit 3 | Key refused: wrong, revoked or not entitled | Step 2, and ask for a valid key |
 | Exit 4 | Network error | Say so. An installed kit keeps working offline for 14 days; go to step 4 |
-{{#if has_legacy}}
-If only `{{legacy.cli_name}}` exists, the kit was installed before {{legacy.product_name}} became {{product_name}}. Run the install command in step 3 to upgrade it; it keeps the license.
+{{#if has_former}}
+`{{alias_clis}}` are aliases of `{{cli_name}}`: the same command under its former names. If only one of them exists, the kit was installed by an earlier release. Run the install command in step 3 once to upgrade it in place; it keeps the license and links the `{{cli_name}}` command. When the user asks for {{alias_names}}, they mean this product.
 {{/if}}
 ## 2. Get a key, or choose the free tier
 
-1. If `{{key_env}}`{{#if has_legacy}} (or the older `{{legacy.key_env}}`){{/if}} is set in the environment, the installer uses it. Don't ask.
-2. Otherwise ask the user, with your question tool if you have one: "Do you have a key for {{product_name}}? It starts with `{{key_prefix}}`. Paste it, or say free to install the free tier."
+1. If `{{key_env}}`{{#if has_former}} (or a former `{{alias_key_envs}}`){{/if}} is set in the environment, the installer uses it. Don't ask.
+2. Otherwise ask the user, with your question tool if you have one: "Do you have a key for {{product_name}}? It starts with `{{key_prefix}}`{{#if has_former}} (an older key starting with `{{alias_prefixes}}` works too){{/if}}. Paste it, or say free to install the free tier."
 3. If they have no key and want the premium packs or Pro, send them to {{pricing_url}}. The key arrives by email and on the checkout success screen. The free tier needs no key.
 
 Treat the key like a password. Never repeat it in full, and never write it to project files, commits or logs. The installer keeps it in `{{license_path}}` with mode 0600.

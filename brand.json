@@ -1,21 +1,38 @@
 {
-  "product_name": "Ultra Motion",
-  "slug": "ultramotion",
-  "cli_name": "ultramotion",
+  "company_name": "Videogen",
+  "product_name": "Motion Kit",
+  "display_name": "Videogen Motion Kit",
+  "slug": "videogen",
+  "cli_name": "videogen",
+  "plugin_name": "videogen-motion-kit",
+  "mcp_server": "videogen",
   "studio_url": "https://videogen.in",
   "bench_url": "https://bench.videogen.in",
   "server_url": "https://api.videogen.in",
-  "repo": "yashness/ultramotion",
-  "key_env": "ULTRAMOTION_KEY",
-  "key_prefix": "um_live_",
+  "repo": "yashness/videogen",
+  "key_env": "VIDEOGEN_KEY",
+  "key_prefix": "vg_live_",
   "support_email": "support@videogen.in",
   "owner_name": "Yash Shah",
-  "plugin_version": "1.0.1",
-  "legacy": {
-    "product_name": "Motion Kit",
-    "slug": "motion-kit",
-    "cli_name": "motion-kit",
-    "key_env": "MOTION_KIT_KEY",
-    "key_prefix": "mk_live_"
-  }
+  "plugin_version": "1.1.0",
+  "former": [
+    {
+      "product_name": "Ultra Motion",
+      "slug": "ultramotion",
+      "cli_name": "ultramotion",
+      "key_env": "ULTRAMOTION_KEY",
+      "key_prefix": "um_live_",
+      "repo": "yashness/ultramotion",
+      "plugin_name": "ultramotion",
+      "mcp_server": "ultramotion",
+      "setup_skill": "ultramotion-setup"
+    },
+    {
+      "product_name": "Motion Kit",
+      "slug": "motion-kit",
+      "cli_name": "motion-kit",
+      "key_env": "MOTION_KIT_KEY",
+      "key_prefix": "mk_live_"
+    }
+  ]
 }

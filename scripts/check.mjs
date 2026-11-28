@@ -1,8 +1,9 @@
 #!/usr/bin/env node
 // Repository checks: `npm run check` (zero dependencies, runs in CI).
 //  1. brand.json is valid, and every generated file matches templates/ rendered with it.
-//  2. No brand string (name, slug, CLI, URLs, env var, key prefix, email, old names) appears
-//     outside brand.json and the generated files, so a rebrand is a one-file edit.
+//  2. No brand string (company, product, display names, slug, CLI, plugin, MCP server, URLs, env var, key
+//     prefix, email, and every former name) appears outside brand.json and the generated files, so a
+//     rebrand is a one-file edit.
 //  3. The marketplace, plugin, MCP and pi manifests agree, and the skill's frontmatter is valid.
 //  4. Nothing looks like a key, a secret or a private path.
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -109,7 +110,7 @@ for (const f of skills) {
 }
 
 // 4. Public repository hygiene.
-const prefixes = [brand.key_prefix, brand.legacy?.key_prefix].filter(Boolean).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+const prefixes = [brand.key_prefix, ...(brand.former ?? []).map((f) => f.key_prefix)].filter(Boolean).map((p) => p.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
 const banned = [
   [new RegExp(`(${prefixes.join("|")})[A-Za-z0-9]{16,}`), "a license key"],
   [/rzp_(live|test)_[A-Za-z0-9]{6,}/, "a Razorpay key id"],

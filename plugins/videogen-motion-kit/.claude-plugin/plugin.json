@@ -1,0 +1,12 @@
+{
+  "name": "videogen-motion-kit",
+  "version": "1.1.0",
+  "description": "Set up Motion Kit (Videogen Motion Kit): checks the install, runs the installer with your key (or the free tier), then hands off to the create-video and scratch-video skills. Adds the local videogen MCP server once the kit is installed.",
+  "author": {
+    "name": "Yash Shah"
+  },
+  "homepage": "https://videogen.in",
+  "repository": "https://github.com/yashness/videogen",
+  "license": "MIT",
+  "keywords": ["video", "remotion", "motion-graphics", "explainer", "skills", "mcp"]
+}

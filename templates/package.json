@@ -1,9 +1,9 @@
 {
-  "name": "{{slug}}",
+  "name": "{{plugin_name}}",
   "version": "{{plugin_version}}",
   "private": true,
-  "description": "{{product_name}} setup skill for pi: installs the create-video and scratch-video skills with your key, or the free tier.",
-  "keywords": ["pi-package", "{{slug}}", "video", "remotion", "skills"],
+  "description": "{{product_name}} setup skill for pi ({{display_name}}): installs the create-video and scratch-video skills with your key, or the free tier.",
+  "keywords": ["pi-package", "{{product_name}}", "video", "remotion", "skills"],
   "license": "MIT",
   "homepage": "{{repo_url}}#readme",
   "repository": {

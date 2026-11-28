@@ -1,14 +1,14 @@
 {
-  "name": "ultramotion",
-  "version": "1.0.1",
+  "name": "videogen-motion-kit",
+  "version": "1.1.0",
   "private": true,
-  "description": "Ultra Motion setup skill for pi: installs the create-video and scratch-video skills with your key, or the free tier.",
-  "keywords": ["pi-package", "ultramotion", "video", "remotion", "skills"],
+  "description": "Motion Kit setup skill for pi (Videogen Motion Kit): installs the create-video and scratch-video skills with your key, or the free tier.",
+  "keywords": ["pi-package", "Motion Kit", "video", "remotion", "skills"],
   "license": "MIT",
-  "homepage": "https://github.com/yashness/ultramotion#readme",
+  "homepage": "https://github.com/yashness/videogen#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/yashness/ultramotion.git"
+    "url": "git+https://github.com/yashness/videogen.git"
   },
   "scripts": {
     "build": "node scripts/build.mjs",
@@ -17,6 +17,6 @@
     "verify": "scripts/verify-installs.sh"
   },
   "pi": {
-    "skills": ["./plugins/ultramotion/skills"]
+    "skills": ["./plugins/videogen-motion-kit/skills"]
   }
 }
